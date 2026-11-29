@@ -565,9 +565,10 @@ function App() {
                     </a>
                   </h3>
                   <p className="mt-2 text-sm font-medium text-gray-800 select-none">
-                    Multiplayer drawing on 360° photos of real places around the
-                    world. Strokes follow the surfaces and lighting in each
-                    photo, using per-place depth and lighting maps.
+                    Draw on 360° photos of real places around the world and
+                    discover what others left behind. Strokes follow the
+                    surfaces and lighting in each photo, using per-place depth
+                    and lighting maps.
                   </p>
                 </div>
               </div>
