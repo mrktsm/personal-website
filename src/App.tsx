@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import adobeExpressScreenshot from "./assets/codecafe-clean-tight.webp";
 import wikiracingDesktopScreenshot from "./assets/wikiracing-desktop.webp";
 import wikiracingMobileScreenshot from "./assets/wikiracing-mobile.webp";
+import paintaroundDesktopScreenshot from "./assets/paintaround-desktop.webp";
+import paintaroundMobileScreenshot from "./assets/paintaround-mobile.webp";
 import drjavaImage from "./assets/drjava-clean-tight.webp";
 import { FaGithub, FaLinkedin, FaStar, FaYoutube } from "react-icons/fa";
 
@@ -213,8 +215,8 @@ function App() {
             Software Engineer
           </h2>
           <p className="mt-4 max-w-xs text-base font-medium text-gray-800">
-            Computer Science student building backend, distributed, and
-            real-time systems.
+            Building real-time software people share, and making it feel
+            good to use.
           </p>
           <nav
             className="nav hidden lg:block mt-16"
@@ -355,16 +357,16 @@ function App() {
         >
           <MobileSectionHeading label="About" />
           <p className="text-base font-medium text-gray-800">
-            I’m a Computer Science student at <a href="https://www.gettysburg.edu/" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Gettysburg College</a>, graduating in December 2026. My work is mostly focused on backend engineering, full-stack development, and real-time systems.
+            I’m a Computer Science student at <a href="https://www.gettysburg.edu/" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Gettysburg College</a>, graduating in December 2026. I like working across design and engineering, paying attention to how things look and how they feel to use.
           </p>
           <p className="mt-4 text-base font-medium text-gray-800">
-            My current and largest project is <a href="https://wikiracing.org" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">wikiracing.org</a>, a real-time multiplayer platform where players race from one Wikipedia article to another using only in-page links. It has 9,100+ registered accounts, and players have started {formattedWikiRacingGames} races. I built its Go WebSocket backend, matchmaking and party flows, verified-results pipeline, and ghost replay system.
+            I’m especially proud of <a href="https://wikiracing.org" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">wikiracing.org</a>, a multiplayer <a href="https://en.wikipedia.org/wiki/Wikiracing" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Wikipedia racing</a> game where players race from one article to another using only the links on each page. It has over 9,100 registered accounts. There’s an active community around it on <a href="https://discord.gg/R4t6Et6H9M" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Discord</a>, where people share routes, help each other improve, and suggest changes. I’m in there with them, building on their feedback. Players have also written their own <a href="https://wikiracing.org/updates/pebbles-wikiracing-guide" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">strategy guide</a>, which is now part of the site.
           </p>
           <p className="mt-4 text-base font-medium text-gray-800">
-            I also built <a href="https://github.com/mrktsm/codecafe" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">CodeCafé</a>, a collaborative cloud IDE with {codeCafeStars} GitHub stars. I wrote its Operational Transformation engine from scratch using Java, WebSockets, and Redis Lua scripts, enabling Google Docs-style simultaneous editing for code.
+            Lately, I’ve been working on <a href="https://paintaround.com" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">paintaround.com</a>, where people can paint on real places around the world together. I also built <a href="https://github.com/mrktsm/codecafe" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">CodeCafé</a>, an open-source code editor with a custom <a href="https://youtu.be/NRYpmEbF7lk" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">OT-based collaboration system</a>. It reached the front page of <a href="https://news.ycombinator.com/item?id=43892856" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Hacker News</a> and has {codeCafeStars} GitHub stars.
           </p>
           <p className="mt-4 text-base font-medium text-gray-800">
-            I’ve also contributed to <a href="https://github.com/apache/cassandra/commit/b26e33d50698f080f801983e34c883a82082b26d" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Apache Cassandra</a> and worked as a Software Engineer at <a href="https://www.youtube.com/watch?v=K9llFoodPjI" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Poozle</a>, where I built recommendation features on top of a vector database.
+            I’ve contributed to <a href="https://github.com/apache/cassandra/commit/b26e33d50698f080f801983e34c883a82082b26d" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Apache Cassandra</a> and worked as a Software Engineer at <a href="https://www.youtube.com/watch?v=K9llFoodPjI" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Poozle</a>, building recommendation features.
           </p>
         </section>
         <section
@@ -514,6 +516,139 @@ function App() {
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center">
                   <div
+                    className="relative w-44 overflow-visible transition"
+                    style={{ aspectRatio: "3/2" }}
+                  >
+                    <img
+                      alt="Paintaround's map of places across Europe, with recently visited places"
+                      width="264"
+                      height="165"
+                      decoding="async"
+                      src={paintaroundDesktopScreenshot}
+                      className="absolute left-0 top-3 w-[90%] rounded-[2px] object-contain shadow-sm"
+                      style={{ aspectRatio: "16/10" }}
+                    />
+                    <img
+                      alt="Rainbow stripes painted down a fountain in Palermo, on a phone with the drawing tools"
+                      width="117"
+                      height="211"
+                      decoding="async"
+                      src={paintaroundMobileScreenshot}
+                      className="absolute right-1 top-2 w-[34%] rounded-[2px] object-cover shadow-[-3px_3px_10px_rgba(20,18,40,0.3)]"
+                      style={{ aspectRatio: "1179/2126" }}
+                    />
+                  </div>
+                </div>
+                <div className="sm:col-span-5">
+                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
+                    <a
+                      href="https://paintaround.com/colosseum"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      aria-label="paintaround.com (opens in new tab)"
+                      className="static before:absolute before:inset-0"
+                    >
+                      paintaround.com
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        className="inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none ml-1"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
+                          clipRule="evenodd"
+                        ></path>
+                      </svg>
+                    </a>
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
+                    Multiplayer drawing on 360° photos of real places around the
+                    world. Strokes follow the surfaces and lighting in each
+                    photo, using per-place depth and lighting maps.
+                  </p>
+                </div>
+              </div>
+
+              <ul
+                className="pointer-events-none relative mt-4 flex flex-wrap"
+                aria-label="Technologies used"
+              >
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    React
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    TypeScript
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    WebGL
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    WebSockets
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    Node.js
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    Depth Maps
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    PWA
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div className="-mt-6 mb-12 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {[
+                { label: "Demo", href: "https://youtu.be/LpU-LNkLy68" },
+                { label: "GitHub", href: "https://github.com/mrktsm/paintaround.com" },
+              ].map(({ label, href }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`paintaround.com: ${label} (opens in new tab)`}
+                  className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
+                >
+                  {label}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    className="ml-1 inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
+                      clipRule="evenodd"
+                    ></path>
+                  </svg>
+                </a>
+              ))}
+            </div>
+            <div className="project-card mb-12 group relative block pb-1 transition-all">
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
+
+              <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
+                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center">
+                  <div
                     className="w-48 max-w-full rounded-[4px]"
                     style={{ aspectRatio: "1601/864" }}
                   >
@@ -615,29 +750,36 @@ function App() {
                 </li>
               </ul>
             </div>
-            <div className="-mt-6 mb-12">
-              <a
-                href="https://youtu.be/NRYpmEbF7lk?si=-tXQmBVewPyVX12k"
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="CodeCafé technical deep dive (opens in new tab)"
-                className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
-              >
-                CodeCafé Technical Deep Dive
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  className="ml-1 inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
-                  aria-hidden="true"
+            <div className="-mt-6 mb-12 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {[
+                { label: "Watch my walkthrough", href: "https://youtu.be/NRYpmEbF7lk" },
+                { label: "Live site", href: "https://codecafe.app/" },
+                { label: "GitHub", href: "https://github.com/mrktsm/codecafe" },
+              ].map(({ label, href }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`CodeCafé: ${label} (opens in new tab)`}
+                  className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
                 >
-                  <path
-                    fillRule="evenodd"
-                    d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-              </a>
+                  {label}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    className="ml-1 inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
+                      clipRule="evenodd"
+                    ></path>
+                  </svg>
+                </a>
+              ))}
             </div>
             <div className="project-card mb-12 group relative block pb-1 transition-all">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
@@ -981,6 +1123,30 @@ function App() {
                   </div>
                 </li>
               </ul>
+            </div>
+            <div className="-mt-6 mb-12">
+              <a
+                href="https://www.youtube.com/playlist?list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="Watch Gettysburg College project demos (opens in new tab)"
+                className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
+              >
+                Watch demos
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  className="ml-1 inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
+                  aria-hidden="true"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
+                    clipRule="evenodd"
+                  ></path>
+                </svg>
+              </a>
             </div>
             <div className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
