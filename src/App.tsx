@@ -55,10 +55,10 @@ function MobileSectionHeading({ label }: { label: string }) {
 function App() {
   const [activeSection, setActiveSection] = useState<string>("about");
   const [isNearBottom, setIsNearBottom] = useState<boolean>(false);
-  const [codeCafeStars, setCodeCafeStars] = useState<string | number>("200+");
+  const [codeCafeStars, setCodeCafeStars] = useState<string | number>(536);
   const [areStarsFetched, setAreStarsFetched] = useState<boolean>(false);
   const [wikiRacingGames, setWikiRacingGames] = useState<string | number>(
-    "400,000+",
+    "785,000+",
   );
   const [areGamesFetched, setAreGamesFetched] = useState<boolean>(false);
   const [hasRevealTimedOut, setHasRevealTimedOut] = useState<boolean>(false);
@@ -192,6 +192,11 @@ function App() {
 
   const isLoadingPage =
     !hasRevealTimedOut && !(areStarsFetched && areGamesFetched);
+
+  const formattedWikiRacingGames =
+    typeof wikiRacingGames === "number"
+      ? wikiRacingGames.toLocaleString("en-US")
+      : wikiRacingGames;
 
   return (
     <div
@@ -353,10 +358,10 @@ function App() {
             I’m a Computer Science student at <a href="https://www.gettysburg.edu/" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Gettysburg College</a>, graduating in December 2026. My work is mostly focused on backend engineering, full-stack development, and real-time systems.
           </p>
           <p className="mt-4 text-base font-medium text-gray-800">
-            My current and largest project is <a href="https://wikiracing.org" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">wikiracing.org</a>, a real-time multiplayer platform where players race from one Wikipedia article to another using only in-page links. It has 6,000+ registered accounts, and players have started 500,000+ races. I built its Go WebSocket backend, matchmaking and party flows, verified-results pipeline, and ghost replay system.
+            My current and largest project is <a href="https://wikiracing.org" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">wikiracing.org</a>, a real-time multiplayer platform where players race from one Wikipedia article to another using only in-page links. It has 9,100+ registered accounts, and players have started {formattedWikiRacingGames} races. I built its Go WebSocket backend, matchmaking and party flows, verified-results pipeline, and ghost replay system.
           </p>
           <p className="mt-4 text-base font-medium text-gray-800">
-            I also built <a href="https://github.com/mrktsm/codecafe" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">CodeCafé</a>, a collaborative cloud IDE with 500+ GitHub stars. I wrote its Operational Transformation engine from scratch using Java, WebSockets, and Redis Lua scripts, enabling Google Docs-style simultaneous editing for code.
+            I also built <a href="https://github.com/mrktsm/codecafe" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">CodeCafé</a>, a collaborative cloud IDE with {codeCafeStars} GitHub stars. I wrote its Operational Transformation engine from scratch using Java, WebSockets, and Redis Lua scripts, enabling Google Docs-style simultaneous editing for code.
           </p>
           <p className="mt-4 text-base font-medium text-gray-800">
             I’ve also contributed to <a href="https://github.com/apache/cassandra/commit/b26e33d50698f080f801983e34c883a82082b26d" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Apache Cassandra</a> and worked as a Software Engineer at <a href="https://www.youtube.com/watch?v=K9llFoodPjI" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Poozle</a>, where I built recommendation features on top of a vector database.
@@ -430,9 +435,7 @@ function App() {
                   <div className="flex items-center">
                     <div className="mt-2 flex items-center text-sm font-medium text-gray-600">
                       <span className="select-none">
-                        {typeof wikiRacingGames === "number"
-                          ? wikiRacingGames.toLocaleString()
-                          : wikiRacingGames}{" "}
+                        {formattedWikiRacingGames}{" "}
                         Races Played
                       </span>
                     </div>
