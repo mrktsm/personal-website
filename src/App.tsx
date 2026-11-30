@@ -215,7 +215,7 @@ function App() {
             Software Engineer
           </h2>
           <p className="mt-4 max-w-xs text-base font-medium text-gray-800">
-            Building real-time software people share, and making it feel
+            I build real-time software people share, and make it feel
             good to use.
           </p>
           <nav
