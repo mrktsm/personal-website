@@ -976,6 +976,123 @@ function App() {
             <div className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
+              <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
+                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center lg:group-hover/list:opacity-100">
+                  <div
+                    className="w-[10.5rem] max-w-full rounded-[4px]"
+                    style={{ aspectRatio: "960/600" }}
+                  >
+                    <img
+                      alt="Gettysburg College course advisor planning a student's week of classes"
+                      width="960"
+                      height="600"
+                      decoding="async"
+                      src={gettysburgAdvisorImage}
+                      className="h-full w-full rounded-[4px] object-cover ring-1 ring-slate-900/10 drop-shadow-[0_4px_8px_rgba(46,42,84,0.16)] transition"
+                    />
+                  </div>
+                </div>
+                <div className="sm:col-span-5">
+                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
+                    <a
+                      href="https://www.youtube.com/watch?v=4BScIcCiIsk&list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      aria-label="Gettysburg College demos (opens in new tab)"
+                      className="static before:absolute before:inset-0"
+                    >
+                      Gettysburg College
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        className="inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none ml-1"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
+                          clipRule="evenodd"
+                        ></path>
+                      </svg>
+                    </a>
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-gray-600">
+                    Internship & Senior Capstone · 2025 - 2026
+                  </p>
+
+                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
+                    Built a coding tutor inside the editor used in intro CS, a
+                    platform professors use to run coding exams, and, for our
+                    senior capstone, an advisor that helps students plan their
+                    semester.
+                  </p>
+                </div>
+              </div>
+
+              <ul
+                className="pointer-events-none relative mt-4 flex flex-wrap"
+                aria-label="Technologies used"
+              >
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    React
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    TypeScript
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    Java
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    Python
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    FastAPI
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    Model Context Protocol
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div className="-mt-6 mb-12">
+              <a
+                href="https://www.youtube.com/playlist?list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="Watch Gettysburg College project demos (opens in new tab)"
+                className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
+              >
+                Watch demos
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  className="ml-1 inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
+                  aria-hidden="true"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
+                    clipRule="evenodd"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+            <div className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
+
               <div className="isolate">
                 <div>
                   <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
@@ -1045,121 +1162,6 @@ function App() {
                   </div>
                 </li>
               </ul>
-            </div>
-            <div className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
-
-              <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
-                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center lg:group-hover/list:opacity-100">
-                  <div
-                    className="w-[10.5rem] max-w-full rounded-[4px]"
-                    style={{ aspectRatio: "960/600" }}
-                  >
-                    <img
-                      alt="Gettysburg College course advisor planning a student's week of classes"
-                      width="960"
-                      height="600"
-                      decoding="async"
-                      src={gettysburgAdvisorImage}
-                      className="h-full w-full rounded-[4px] object-cover ring-1 ring-slate-900/10 drop-shadow-[0_4px_8px_rgba(46,42,84,0.16)] transition"
-                    />
-                  </div>
-                </div>
-                <div className="sm:col-span-5">
-                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
-                    <a
-                      href="https://www.youtube.com/watch?v=4BScIcCiIsk&list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      aria-label="Software Engineering Intern (opens in new tab)"
-                      className="static before:absolute before:inset-0"
-                    >
-                      Software Engineering Intern
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        className="inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none ml-1"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
-                          clipRule="evenodd"
-                        ></path>
-                      </svg>
-                    </a>
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-gray-600">
-                    Gettysburg College · May 2025 - Aug 2025
-                  </p>
-
-                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
-                    Building AI-powered coding tutors and educational tools for
-                    computer science students at Gettysburg College.
-                  </p>
-                </div>
-              </div>
-
-              <ul
-                className="pointer-events-none relative mt-4 flex flex-wrap"
-                aria-label="Technologies used"
-              >
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
-                    React
-                  </div>
-                </li>
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
-                    AI/ML
-                  </div>
-                </li>
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
-                    Java Swing
-                  </div>
-                </li>
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
-                    Java
-                  </div>
-                </li>
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
-                    Model Context Protocol
-                  </div>
-                </li>
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
-                    SSE
-                  </div>
-                </li>
-              </ul>
-            </div>
-            <div className="-mt-6 mb-12">
-              <a
-                href="https://www.youtube.com/playlist?list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="Watch Gettysburg College project demos (opens in new tab)"
-                className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
-              >
-                Watch demos
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  className="ml-1 inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-              </a>
             </div>
             <div className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
