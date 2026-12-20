@@ -1052,7 +1052,7 @@ function App() {
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center lg:group-hover/list:opacity-100">
                   <div
-                    className="w-[9.75rem] max-w-full rounded-[4px]"
+                    className="w-[10.5rem] max-w-full rounded-[4px]"
                     style={{ aspectRatio: "960/600" }}
                   >
                     <img
@@ -1061,7 +1061,7 @@ function App() {
                       height="600"
                       decoding="async"
                       src={gettysburgAdvisorImage}
-                      className="h-full w-full object-contain drop-shadow-[0_4px_8px_rgba(46,42,84,0.16)] transition"
+                      className="h-full w-full rounded-[4px] object-cover ring-1 ring-slate-900/10 drop-shadow-[0_4px_8px_rgba(46,42,84,0.16)] transition"
                     />
                   </div>
                 </div>
