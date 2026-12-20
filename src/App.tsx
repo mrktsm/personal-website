@@ -4,7 +4,7 @@ import wikiracingDesktopScreenshot from "./assets/wikiracing-desktop.webp";
 import wikiracingMobileScreenshot from "./assets/wikiracing-mobile.webp";
 import paintaroundDesktopScreenshot from "./assets/paintaround-desktop.webp";
 import paintaroundMobileScreenshot from "./assets/paintaround-mobile.webp";
-import drjavaImage from "./assets/drjava-clean-tight.webp";
+import gettysburgAdvisorImage from "./assets/gettysburg-advisor-planner.webp";
 import { FaGithub, FaLinkedin, FaStar, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
@@ -1053,14 +1053,14 @@ function App() {
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center lg:group-hover/list:opacity-100">
                   <div
                     className="w-[9.75rem] max-w-full rounded-[4px]"
-                    style={{ aspectRatio: "1457/930" }}
+                    style={{ aspectRatio: "960/600" }}
                   >
                     <img
-                      alt="DrJava IDE development internship project"
-                      width="1457"
-                      height="930"
+                      alt="Gettysburg College course advisor planning a student's week of classes"
+                      width="960"
+                      height="600"
                       decoding="async"
-                      src={drjavaImage}
+                      src={gettysburgAdvisorImage}
                       className="h-full w-full object-contain drop-shadow-[0_4px_8px_rgba(46,42,84,0.16)] transition"
                     />
                   </div>
