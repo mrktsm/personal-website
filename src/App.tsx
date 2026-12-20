@@ -6,6 +6,7 @@ import paintaroundDesktopScreenshot from "./assets/paintaround-desktop.webp";
 import paintaroundMobileScreenshot from "./assets/paintaround-mobile.webp";
 import drjavaImage from "./assets/drjava-clean-tight.webp";
 import { FaGithub, FaLinkedin, FaStar, FaYoutube } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 function MobileSectionHeading({ label }: { label: string }) {
   const headingRef = useRef<HTMLDivElement>(null);
@@ -344,6 +345,17 @@ function App() {
               <FaYoutube aria-hidden="true" />
             </a>
           </li>
+          <li>
+            <a
+              href="https://x.com/markotsymbaluk"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex rounded text-2xl text-gray-600 transition-colors hover:text-black focus-visible:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-700"
+              aria-label="X (opens in new tab)"
+            >
+              <FaXTwitter aria-hidden="true" />
+            </a>
+          </li>
         </ul>
       </header>
 
@@ -357,10 +369,10 @@ function App() {
         >
           <MobileSectionHeading label="About" />
           <p className="text-base font-medium text-gray-800">
-            I’m a Computer Science student at <a href="https://www.gettysburg.edu/" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Gettysburg College</a>, graduating in December 2026. I like working across design and engineering, paying attention to how things look and how they feel to use.
+            I graduated from <a href="https://www.gettysburg.edu/" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Gettysburg College</a> in December 2026 with a degree in Computer Science.
           </p>
           <p className="mt-4 text-base font-medium text-gray-800">
-            I’m especially proud of <a href="https://wikiracing.org" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">wikiracing.org</a>, a multiplayer <a href="https://en.wikipedia.org/wiki/Wikiracing" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Wikipedia racing</a> game with over 9,000 registered accounts. Players compete to get from one article to another using only the links on each page. I build on feedback from our <a href="https://discord.gg/R4t6Et6H9M" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Discord</a> community, where players share routes and have written their own <a href="https://wikiracing.org/updates/pebbles-wikiracing-guide" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">strategy guide</a>.
+            I’m especially proud of <a href="https://wikiracing.org" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">wikiracing.org</a>, a multiplayer <a href="https://en.wikipedia.org/wiki/Wikiracing" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Wikipedia racing</a> game with over one million races played and 12,000 registered accounts. Players compete to get from one article to another using only the links on each page. I build on feedback from our <a href="https://discord.gg/R4t6Et6H9M" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Discord</a> community, where players share routes and have written their own <a href="https://wikiracing.org/updates/pebbles-wikiracing-guide" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">strategy guide</a>.
           </p>
           <p className="mt-4 text-base font-medium text-gray-800">
             I’m now building <a href="https://paintaround.com" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">paintaround.com</a>, where people paint on real places together. Before that, I built <a href="https://github.com/mrktsm/codecafe" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">CodeCafé</a>, an open-source code editor with a custom <a href="https://youtu.be/NRYpmEbF7lk" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">OT-based collaboration system</a>. It reached the front page of <a href="https://news.ycombinator.com/item?id=43892856" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Hacker News</a> and has {codeCafeStars} GitHub stars.
