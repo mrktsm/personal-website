@@ -83,6 +83,12 @@ body {
   }
 }
 
+/* When iOS blocks autoplay (Low Power Mode) it draws a play button over the
+   video; the poster on its own looks like any other preview. */
+.autoplay-clip::-webkit-media-controls-start-playback-button {
+  display: none;
+}
+
 .link-highlight {
   border-radius: 0.2rem;
   -webkit-box-decoration-break: clone;

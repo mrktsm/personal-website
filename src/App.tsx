@@ -1,9 +1,8 @@
 import { useState, useEffect, useRef } from "react";
-import adobeExpressScreenshot from "./assets/codecafe-clean-tight.webp";
+import codecafeDesktopScreenshot from "./assets/codecafe-desktop.webp";
 import wikiracingDesktopScreenshot from "./assets/wikiracing-desktop.webp";
-import wikiracingMobileScreenshot from "./assets/wikiracing-mobile.webp";
-import paintaroundDesktopScreenshot from "./assets/paintaround-desktop.webp";
-import paintaroundMobileScreenshot from "./assets/paintaround-mobile.webp";
+import paintaroundClip from "./assets/paintaround-clip.mp4";
+import paintaroundClipPoster from "./assets/paintaround-clip-poster.webp";
 import gettysburgAdvisorImage from "./assets/gettysburg-advisor-planner.webp";
 import { FaGithub, FaLinkedin, FaStar, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
@@ -52,6 +51,78 @@ function MobileSectionHeading({ label }: { label: string }) {
         {label}
       </h2>
     </div>
+  );
+}
+
+/* The clip opens and ends on the finished wall, which is also the poster, so
+   the loop and the swap from poster to video don't show. It plays from the
+   start each time it scrolls into view. */
+function PaintaroundPreview() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [reduceMotion, setReduceMotion] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.3) {
+          // Rejected when the browser blocks autoplay; the poster stays up.
+          video.play().catch(() => {});
+        } else if (!entry.isIntersecting) {
+          video.pause();
+          video.currentTime = 0;
+        }
+      },
+      { threshold: [0, 0.3] },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [reduceMotion]);
+
+  const label =
+    "Several people painting a wall and rocks by the Colosseum at once, around a mural of clownfish";
+  const className =
+    "aspect-[16/10] w-48 max-w-full rounded-[4px] object-cover shadow-[0_4px_12px_rgba(46,42,84,0.2)]";
+
+  if (reduceMotion) {
+    return (
+      <img
+        alt={label}
+        width="640"
+        height="400"
+        decoding="async"
+        src={paintaroundClipPoster}
+        className={className}
+      />
+    );
+  }
+
+  return (
+    <video
+      ref={videoRef}
+      aria-label={label}
+      width="640"
+      height="400"
+      src={paintaroundClip}
+      poster={paintaroundClipPoster}
+      preload="auto"
+      muted
+      loop
+      playsInline
+      disablePictureInPicture
+      className={`autoplay-clip ${className}`}
+    />
   );
 }
 
@@ -392,29 +463,14 @@ function App() {
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center">
-                  <div
-                    className="relative w-44 overflow-visible transition"
-                    style={{ aspectRatio: "3/2" }}
-                  >
-                    <img
-                      alt="wikiracing.org homepage with the Ferris wheel daily challenge"
-                      width="264"
-                      height="165"
-                      decoding="async"
-                      src={wikiracingDesktopScreenshot}
-                      className="absolute left-0 top-3 w-[90%] rounded-[2px] object-contain shadow-sm"
-                      style={{ aspectRatio: "16/10" }}
-                    />
-                    <img
-                      alt="wikiracing.org race on a phone"
-                      width="117"
-                      height="211"
-                      decoding="async"
-                      src={wikiracingMobileScreenshot}
-                      className="absolute right-1 top-2 w-[34%] rounded-[2px] object-cover shadow-[-3px_3px_10px_rgba(20,18,40,0.3)]"
-                      style={{ aspectRatio: "1179/2126" }}
-                    />
-                  </div>
+                  <img
+                    alt="wikiracing.org homepage with the daily leaderboard, friends, and recent races"
+                    width="1280"
+                    height="800"
+                    decoding="async"
+                    src={wikiracingDesktopScreenshot}
+                    className="aspect-[16/10] w-48 max-w-full rounded-[4px] ring-1 ring-slate-900/10 object-cover shadow-[0_4px_12px_rgba(46,42,84,0.2)]"
+                  />
                 </div>
                 <div className="sm:col-span-5">
                   <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
@@ -527,34 +583,12 @@ function App() {
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center">
-                  <div
-                    className="relative w-44 overflow-visible transition"
-                    style={{ aspectRatio: "3/2" }}
-                  >
-                    <img
-                      alt="Paintaround's map of places across Europe, with recently visited places"
-                      width="264"
-                      height="165"
-                      decoding="async"
-                      src={paintaroundDesktopScreenshot}
-                      className="absolute left-0 top-3 w-[90%] rounded-[2px] object-contain shadow-sm"
-                      style={{ aspectRatio: "16/10" }}
-                    />
-                    <img
-                      alt="Rainbow stripes painted down a fountain in Palermo, on a phone with the drawing tools"
-                      width="117"
-                      height="211"
-                      decoding="async"
-                      src={paintaroundMobileScreenshot}
-                      className="absolute right-1 top-2 w-[34%] rounded-[2px] object-cover shadow-[-3px_3px_10px_rgba(20,18,40,0.3)]"
-                      style={{ aspectRatio: "1179/2126" }}
-                    />
-                  </div>
+                  <PaintaroundPreview />
                 </div>
                 <div className="sm:col-span-5">
                   <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
                     <a
-                      href="https://paintaround.com/colosseum"
+                      href="https://paintaround.com"
                       target="_blank"
                       rel="noreferrer noopener"
                       aria-label="paintaround.com (opens in new tab)"
@@ -661,19 +695,14 @@ function App() {
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center">
-                  <div
-                    className="w-48 max-w-full rounded-[4px]"
-                    style={{ aspectRatio: "1601/864" }}
-                  >
-                    <img
-                      alt="CodeCafé collaborative IDE screenshot"
-                      width="1601"
-                      height="864"
-                      decoding="async"
-                      src={adobeExpressScreenshot}
-                      className="h-full w-full object-contain drop-shadow-[0_4px_8px_rgba(46,42,84,0.16)] transition"
-                    />
-                  </div>
+                  <img
+                    alt="CodeCafé editor open in two windows, with two people working in the same file next to a live preview of playing cards"
+                    width="1280"
+                    height="800"
+                    decoding="async"
+                    src={codecafeDesktopScreenshot}
+                    className="aspect-[16/10] w-48 max-w-full object-contain drop-shadow-[0_4px_8px_rgba(46,42,84,0.2)]"
+                  />
                 </div>
                 <div className="sm:col-span-5">
                   <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
@@ -979,7 +1008,7 @@ function App() {
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center lg:group-hover/list:opacity-100">
                   <div
-                    className="w-[10.5rem] max-w-full rounded-[4px]"
+                    className="w-48 max-w-full rounded-[4px]"
                     style={{ aspectRatio: "960/600" }}
                   >
                     <img
