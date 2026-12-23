@@ -967,7 +967,7 @@ function App() {
                   <p className="mt-2 text-sm font-medium text-gray-800 select-none">
                     Made complex settings in Cassandra’s settings table readable
                     as JSON, so outside tools can parse them. Shipped in
-                    Cassandra 5.0.6 and 6.0 after review by two Apache
+                    Cassandra 5.0.6 and the 6.0 alpha after review by two Apache
                     committers.
                   </p>
                 </div>
