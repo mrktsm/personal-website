@@ -856,9 +856,9 @@ function App() {
                     </a>
                   </h3>
                   <p className="mt-2 text-sm font-medium text-gray-800 select-none">
-                    High-performance Redis implementation built from scratch in
-                    Go with 10k+ concurrent connections and sub-millisecond
-                    response times.
+                    Redis-compatible database built from scratch in Go, with
+                    pipelined commands, append-only persistence, and
+                    primary-replica replication.
                   </p>
                 </div>
               </div>
@@ -879,22 +879,22 @@ function App() {
                 </li>
                 <li className="mr-1 mt-2">
                   <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
-                    B-trees
-                  </div>
-                </li>
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
                     Concurrency
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
                   <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
-                    Database Design
+                    Skip Lists
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
                   <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
-                    TCP Sockets
+                    Replication
+                  </div>
+                </li>
+                <li className="mr-1 mt-2">
+                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                    Persistence
                   </div>
                 </li>
               </ul>
@@ -965,8 +965,10 @@ function App() {
                   </p>
 
                   <p className="mt-2 text-sm font-medium text-gray-800 select-none">
-                    Contributing to Apache Cassandra database enhancements and
-                    collaborating with senior maintainers on design decisions.
+                    Made complex settings in Cassandra’s settings table readable
+                    as JSON, so outside tools can parse them. Shipped in
+                    Cassandra 5.0.6 and 6.0 after review by two Apache
+                    committers.
                   </p>
                 </div>
               </div>
@@ -1030,7 +1032,7 @@ function App() {
                       href="https://www.youtube.com/watch?v=4BScIcCiIsk&list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
                       target="_blank"
                       rel="noreferrer noopener"
-                      aria-label="Gettysburg College demos (opens in new tab)"
+                      aria-label="Gettysburg College project walkthroughs (opens in new tab)"
                       className="static before:absolute before:inset-0"
                     >
                       Gettysburg College
@@ -1103,10 +1105,10 @@ function App() {
                 href="https://www.youtube.com/playlist?list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label="Watch Gettysburg College project demos (opens in new tab)"
+                aria-label="Watch my Gettysburg College project walkthroughs (opens in new tab)"
                 className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
               >
-                Watch demos
+                Watch my walkthroughs
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 20 20"
@@ -1156,10 +1158,9 @@ function App() {
                   </p>
 
                   <p className="mt-2 text-sm font-medium text-gray-800 select-none">
-                    Built a Rocchio-based vector recommendation filter for job
-                    matching and shipped product features across React Native
-                    and Node.js, including streaks, auto-applier work, and bug
-                    fixes.
+                    Built a Rocchio-based filter that learns from the jobs a user
+                    rejects and hides similar listings. Also shipped streaks
+                    across React Native and Node.js.
                   </p>
                 </div>
               </div>
