@@ -287,8 +287,8 @@ function App() {
             Software Engineer
           </h2>
           <p className="mt-4 max-w-[22rem] text-balance lg:-mr-32 text-base font-medium text-gray-800">
-            I design and build real-time software people share, and make it feel
-            good to use.
+            I design and build real-time software that feels good to use
+            together.
           </p>
           <nav
             className="nav hidden lg:block mt-16"
