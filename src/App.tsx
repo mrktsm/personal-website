@@ -960,7 +960,7 @@ function App() {
                     </a>
                   </h3>
                   <p className="mt-1 text-sm font-medium text-gray-600">
-                    Open Source Contributor · Aug 2025 - Present
+                    Open Source Contributor · Aug 2025 - Sep 2025
                   </p>
 
                   <p className="mt-2 text-sm font-medium text-gray-800 select-none">
