@@ -286,7 +286,7 @@ function App() {
           <h2 className="mt-3 text-xl font-medium text-gray-800">
             Software Engineer
           </h2>
-          <p className="mt-4 max-w-xs text-balance xl:w-80 text-base font-medium text-gray-800">
+          <p className="mt-4 max-w-xs text-balance lg:w-80 text-base font-medium text-gray-800">
             I design and build real-time software people share, and make it feel
             good to use.
           </p>
@@ -1029,7 +1029,7 @@ function App() {
                 <div className="sm:col-span-5">
                   <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
                     <a
-                      href="https://www.youtube.com/watch?v=4BScIcCiIsk&list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
+                      href="https://www.youtube.com/watch?v=4__qZpW5DL4&list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
                       target="_blank"
                       rel="noreferrer noopener"
                       aria-label="Gettysburg College project walkthroughs (opens in new tab)"
