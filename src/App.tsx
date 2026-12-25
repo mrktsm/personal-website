@@ -1136,7 +1136,7 @@ function App() {
                       aria-label="Poozle design walkthrough (opens in new tab)"
                       className="static before:absolute before:inset-0"
                     >
-                      Software Engineer
+                      Software Engineering Intern
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
