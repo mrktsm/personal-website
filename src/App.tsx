@@ -43,11 +43,11 @@ function MobileSectionHeading({ label }: { label: string }) {
       ref={headingRef}
       className={`sticky top-0 z-20 mb-4 py-4 transition-[backdrop-filter] duration-200 motion-reduce:transition-none lg:sr-only ${
         isStuck
-          ? "-mx-6 w-[calc(100%+3rem)] bg-transparent px-6 backdrop-blur-xl"
+          ? "-mx-6 w-[calc(100%+3rem)] bg-transparent px-6 backdrop-blur-xl md:-mx-12 md:w-[calc(100%+6rem)] md:px-12"
           : "w-full bg-transparent px-0"
       }`}
     >
-      <h2 className="text-sm font-bold uppercase tracking-widest text-gray-800 lg:sr-only">
+      <h2 data-reveal className="text-sm uppercase tracking-widest text-ink lg:sr-only">
         {label}
       </h2>
     </div>
@@ -130,12 +130,9 @@ function App() {
   const [activeSection, setActiveSection] = useState<string>("about");
   const [isNearBottom, setIsNearBottom] = useState<boolean>(false);
   const [codeCafeStars, setCodeCafeStars] = useState<string | number>(536);
-  const [areStarsFetched, setAreStarsFetched] = useState<boolean>(false);
   const [wikiRacingGames, setWikiRacingGames] = useState<string | number>(
-    "785,000+",
+    "1,000,000+",
   );
-  const [areGamesFetched, setAreGamesFetched] = useState<boolean>(false);
-  const [hasRevealTimedOut, setHasRevealTimedOut] = useState<boolean>(false);
 
   const handleOpenSourceClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -226,9 +223,6 @@ function App() {
       })
       .catch((error) => {
         console.error("Error fetching CodeCafé stars:", error);
-      })
-      .finally(() => {
-        setAreStarsFetched(true);
       });
   }, []);
 
@@ -250,22 +244,33 @@ function App() {
       })
       .catch((error) => {
         console.error("Error fetching wikiracing.org games:", error);
-      })
-      .finally(() => {
-        setAreGamesFetched(true);
       });
   }, []);
 
-  // The page waits briefly for the live counts so they don't visibly swap in
-  // over the placeholders, but never longer than this on a slow connection;
-  // late counts just update in place.
+  // Each [data-reveal] element plays its entrance (see index.css) the first time
+  // it's on screen. Ones that arrive together go one after another, counted
+  // separately for the header and the main column so both start at once.
   useEffect(() => {
-    const timer = setTimeout(() => setHasRevealTimedOut(true), 1200);
-    return () => clearTimeout(timer);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const order = new Map<Element | null, number>();
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          const column = target.closest("header, main");
+          const index = order.get(column) ?? 0;
+          order.set(column, index + 1);
+          (target as HTMLElement).style.setProperty("--reveal-index", `${index}`);
+          target.setAttribute("data-shown", "");
+          observer.unobserve(target);
+        });
+      },
+      { rootMargin: "0px 0px -40px 0px" },
+    );
+    document
+      .querySelectorAll("[data-reveal]:not([data-shown])")
+      .forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
   }, []);
-
-  const isLoadingPage =
-    !hasRevealTimedOut && !(areStarsFetched && areGamesFetched);
 
   const formattedWikiRacingGames =
     typeof wikiRacingGames === "number"
@@ -273,23 +278,20 @@ function App() {
       : wikiRacingGames;
 
   return (
-    <div
-      className={`mx-auto min-h-screen max-w-screen-xl font-sans text-black lg:flex lg:justify-between lg:gap-4 relative z-10 selection:bg-slate-500/25 selection:text-slate-950 transition-opacity duration-500 ease-in-out ${
-        isLoadingPage ? "opacity-0" : "opacity-100"
-      }`}
-    >
-      <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[40%] lg:flex-col lg:justify-between px-6 py-12 lg:px-24 lg:py-24 z-30">
+    <div className="relative z-10 mx-auto min-h-screen max-w-screen-xl px-6 font-sans text-ink selection:bg-ink-soft/20 selection:text-ink md:px-12 lg:flex lg:justify-between lg:gap-4">
+      <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between py-12 lg:py-24 z-30">
         <div>
-          <h1 className="text-4xl font-medium text-gray-800 whitespace-nowrap">
+          <h1 data-reveal className="text-4xl tracking-tight text-ink whitespace-nowrap max-[22.5rem]:text-3xl sm:text-5xl">
             Marko Tsymbaliuk
           </h1>
-          <h2 className="mt-3 text-xl font-medium text-gray-800">
+          <h2 data-reveal className="mt-3 text-xl text-ink">
             Software Engineer
           </h2>
-          <p className="mt-4 max-w-[22rem] text-balance lg:-mr-32 text-base font-medium text-gray-800">
+          <p data-reveal className="mt-4 max-w-[22rem] text-balance text-base leading-relaxed text-ink-soft">
             I design and build multiplayer software that feels good to use.
           </p>
           <nav
+            data-reveal
             className="nav hidden lg:block mt-16"
             aria-label="In-page jump links"
           >
@@ -297,17 +299,17 @@ function App() {
               <li>
                 <a className="group flex items-center py-3" href="#about">
                   <span
-                    className={`nav-indicator mr-4 h-px transition-all group-hover:w-16 group-hover:bg-slate-950 group-focus-visible:w-16 group-focus-visible:bg-slate-950 motion-reduce:transition-none ${
+                    className={`nav-indicator mr-4 h-px transition-all group-hover:w-16 group-hover:bg-ink group-focus-visible:w-16 group-focus-visible:bg-ink motion-reduce:transition-none ${
                       activeSection === "about"
-                        ? "w-16 bg-slate-950"
-                        : "w-8 bg-slate-500"
+                        ? "w-16 bg-ink"
+                        : "w-8 bg-ink-soft/50"
                     }`}
                   ></span>
                   <span
-                    className={`nav-text text-xs font-bold uppercase tracking-widest group-hover:text-slate-950 group-focus-visible:text-slate-950 ${
+                    className={`nav-text text-[13px] leading-4 uppercase tracking-widest group-hover:text-ink group-focus-visible:text-ink ${
                       activeSection === "about"
-                        ? "text-slate-950"
-                        : "text-slate-700"
+                        ? "text-ink"
+                        : "text-ink-soft"
                     }`}
                   >
                     About
@@ -317,17 +319,17 @@ function App() {
               <li>
                 <a className="group flex items-center py-3" href="#projects">
                   <span
-                    className={`nav-indicator mr-4 h-px transition-all group-hover:w-16 group-hover:bg-slate-950 group-focus-visible:w-16 group-focus-visible:bg-slate-950 motion-reduce:transition-none ${
+                    className={`nav-indicator mr-4 h-px transition-all group-hover:w-16 group-hover:bg-ink group-focus-visible:w-16 group-focus-visible:bg-ink motion-reduce:transition-none ${
                       activeSection === "projects"
-                        ? "w-16 bg-slate-950"
-                        : "w-8 bg-slate-500"
+                        ? "w-16 bg-ink"
+                        : "w-8 bg-ink-soft/50"
                     }`}
                   ></span>
                   <span
-                    className={`nav-text text-xs font-bold uppercase tracking-widest group-hover:text-slate-950 group-focus-visible:text-slate-950 ${
+                    className={`nav-text text-[13px] leading-4 uppercase tracking-widest group-hover:text-ink group-focus-visible:text-ink ${
                       activeSection === "projects"
-                        ? "text-slate-950"
-                        : "text-slate-700"
+                        ? "text-ink"
+                        : "text-ink-soft"
                     }`}
                   >
                     Selected Work
@@ -341,17 +343,17 @@ function App() {
                   onClick={handleOpenSourceClick}
                 >
                   <span
-                    className={`nav-indicator mr-4 h-px transition-all group-hover:w-16 group-hover:bg-slate-950 group-focus-visible:w-16 group-focus-visible:bg-slate-950 motion-reduce:transition-none ${
+                    className={`nav-indicator mr-4 h-px transition-all group-hover:w-16 group-hover:bg-ink group-focus-visible:w-16 group-focus-visible:bg-ink motion-reduce:transition-none ${
                       activeSection === "opensource"
-                        ? "w-16 bg-slate-950"
-                        : "w-8 bg-slate-500"
+                        ? "w-16 bg-ink"
+                        : "w-8 bg-ink-soft/50"
                     }`}
                   ></span>
                   <span
-                    className={`nav-text text-xs font-bold uppercase tracking-widest group-hover:text-slate-950 group-focus-visible:text-slate-950 ${
+                    className={`nav-text text-[13px] leading-4 uppercase tracking-widest group-hover:text-ink group-focus-visible:text-ink ${
                       activeSection === "opensource"
-                        ? "text-slate-950"
-                        : "text-slate-700"
+                        ? "text-ink"
+                        : "text-ink-soft"
                     }`}
                   >
                     Open Source
@@ -361,17 +363,17 @@ function App() {
               <li>
                 <a className="group flex items-center py-3" href="#experience">
                   <span
-                    className={`nav-indicator mr-4 h-px transition-all group-hover:w-16 group-hover:bg-slate-950 group-focus-visible:w-16 group-focus-visible:bg-slate-950 motion-reduce:transition-none ${
+                    className={`nav-indicator mr-4 h-px transition-all group-hover:w-16 group-hover:bg-ink group-focus-visible:w-16 group-focus-visible:bg-ink motion-reduce:transition-none ${
                       activeSection === "experience"
-                        ? "w-16 bg-slate-950"
-                        : "w-8 bg-slate-500"
+                        ? "w-16 bg-ink"
+                        : "w-8 bg-ink-soft/50"
                     }`}
                   ></span>
                   <span
-                    className={`nav-text text-xs font-bold uppercase tracking-widest group-hover:text-slate-950 group-focus-visible:text-slate-950 ${
+                    className={`nav-text text-[13px] leading-4 uppercase tracking-widest group-hover:text-ink group-focus-visible:text-ink ${
                       activeSection === "experience"
-                        ? "text-slate-950"
-                        : "text-slate-700"
+                        ? "text-ink"
+                        : "text-ink-soft"
                     }`}
                   >
                     Experience
@@ -381,13 +383,13 @@ function App() {
             </ul>
           </nav>
         </div>
-        <ul className="mt-8 flex items-center gap-4">
+        <ul data-reveal className="mt-8 flex items-center gap-4">
           <li>
             <a
               href="https://github.com/mrktsm"
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex rounded text-2xl text-gray-600 transition-colors hover:text-[#181717] focus-visible:text-[#181717] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-700"
+              className="inline-flex rounded text-2xl text-ink-soft transition-colors hover:text-[#181717] focus-visible:text-[#181717] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-soft"
               aria-label="GitHub (opens in new tab)"
             >
               <FaGithub aria-hidden="true" />
@@ -398,7 +400,7 @@ function App() {
               href="https://linkedin.com/in/marko-tsymbaliuk"
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex rounded text-2xl text-gray-600 transition-colors hover:text-[#0A66C2] focus-visible:text-[#0A66C2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-700"
+              className="inline-flex rounded text-2xl text-ink-soft transition-colors hover:text-[#0A66C2] focus-visible:text-[#0A66C2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-soft"
               aria-label="LinkedIn (opens in new tab)"
             >
               <FaLinkedin aria-hidden="true" />
@@ -409,7 +411,7 @@ function App() {
               href="https://www.youtube.com/@markotsymbaliuk"
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex rounded text-2xl text-gray-600 transition-colors hover:text-[#FF0000] focus-visible:text-[#FF0000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-700"
+              className="inline-flex rounded text-2xl text-ink-soft transition-colors hover:text-[#FF0000] focus-visible:text-[#FF0000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-soft"
               aria-label="YouTube (opens in new tab)"
             >
               <FaYoutube aria-hidden="true" />
@@ -420,7 +422,7 @@ function App() {
               href="https://x.com/markotsymbaluk"
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex rounded text-2xl text-gray-600 transition-colors hover:text-black focus-visible:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-700"
+              className="inline-flex rounded text-2xl text-ink-soft transition-colors hover:text-black focus-visible:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-soft"
               aria-label="X (opens in new tab)"
             >
               <FaXTwitter aria-hidden="true" />
@@ -431,40 +433,40 @@ function App() {
 
       <main
         id="content"
-        className="lg:w-[60%] px-6 pt-12 pb-16 lg:px-24 lg:py-24 z-30"
+        className="lg:w-[52%] pt-12 pb-16 lg:py-24 z-30"
       >
         <section
           id="about"
-          className="mb-16 scroll-mt-16 md:mb-20 lg:mb-24 lg:scroll-mt-24"
+          className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
         >
           <MobileSectionHeading label="About" />
-          <p className="text-base font-medium text-gray-800">
-            I graduated from <a href="https://www.gettysburg.edu/" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Gettysburg College</a> in December 2026 with a degree in Computer Science.
+          <p data-reveal className="text-pretty text-base leading-relaxed text-ink-soft">
+            I graduated from Gettysburg College in December 2026 with a degree in Computer Science.
           </p>
-          <p className="mt-4 text-base font-medium text-gray-800">
-            I’m best known for <a href="https://wikiracing.org" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">wikiracing.org</a>, the multiplayer <a href="https://en.wikipedia.org/wiki/Wikiracing" target="_blank" rel="noreferrer noopener" className="link-highlight whitespace-nowrap font-semibold text-gray-900">Wikipedia racing</a> game where players compete to get from one article to another using only the links on each page. It’s passed one million races and 12,000 registered accounts. I build on feedback from our <a href="https://discord.gg/R4t6Et6H9M" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Discord</a> community, where players shave tenths of a second off their routes and have written their own <a href="https://wikiracing.org/updates/pebbles-wikiracing-guide" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">strategy guide</a>.
+          <p data-reveal className="mt-4 text-pretty text-base leading-relaxed text-ink-soft">
+            I’m best known for <a href="https://wikiracing.org" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-ink/30 decoration-1 underline-offset-4">wikiracing.org</a>, the multiplayer Wikipedia racing game where players compete to get from one article to another using only the links on each page. It’s passed one million races and 12,000 registered accounts. I build on feedback from our <a href="https://discord.gg/R4t6Et6H9M" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-ink/30 decoration-1 underline-offset-4">Discord</a> community, where players shave tenths of a second off their routes and have written their own <a href="https://wikiracing.org/updates/pebbles-wikiracing-guide" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-ink/30 decoration-1 underline-offset-4">strategy guide</a>.
           </p>
-          <p className="mt-4 text-base font-medium text-gray-800">
-            Right now I’m building <a href="https://paintaround.com" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">paintaround.com</a>, where anyone can paint on real places around the world and find what others left behind. The hardest part was making the paint look like it’s really there: it wraps around the actual walls and objects, and the photo’s light and shadows fall across it.
+          <p data-reveal className="mt-4 text-pretty text-base leading-relaxed text-ink-soft">
+            Right now I’m building <a href="https://paintaround.com" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-ink/30 decoration-1 underline-offset-4">paintaround.com</a>, where anyone can paint on real places around the world and find what others left behind. The hardest part was making the paint look like it’s really there: it wraps around the actual walls and objects, and the photo’s light and shadows fall across it.
           </p>
-          <p className="mt-4 text-base font-medium text-gray-800">
-            Before that, I built <a href="https://github.com/mrktsm/codecafe" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">CodeCafé</a>, an open-source code editor with a custom <a href="https://youtu.be/NRYpmEbF7lk" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Operational Transformation</a> engine that lets people edit the same file at once. It reached the front page of <a href="https://news.ycombinator.com/item?id=43892856" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Hacker News</a> and has {codeCafeStars} GitHub stars.
+          <p data-reveal className="mt-4 text-pretty text-base leading-relaxed text-ink-soft">
+            Before that, I built <a href="https://github.com/mrktsm/codecafe" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-ink/30 decoration-1 underline-offset-4">CodeCafé</a>, an open-source code editor with a custom <a href="https://youtu.be/NRYpmEbF7lk" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-ink/30 decoration-1 underline-offset-4">Operational Transformation</a> engine that lets people edit the same file at once. It reached the front page of <a href="https://news.ycombinator.com/item?id=43892856" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-ink/30 decoration-1 underline-offset-4">Hacker News</a> and has {codeCafeStars} GitHub stars.
           </p>
-          <p className="mt-4 text-base font-medium text-gray-800">
-            I’ve also written code that was merged into <a href="https://github.com/apache/cassandra/commit/b26e33d50698f080f801983e34c883a82082b26d" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">Apache Cassandra</a>, and built <a href="https://www.youtube.com/playlist?list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW" target="_blank" rel="noreferrer noopener" className="link-highlight font-semibold text-gray-900">software still in use at Gettysburg College</a>, from how professors run exams to how students plan their courses.
+          <p data-reveal className="mt-4 text-pretty text-base leading-relaxed text-ink-soft">
+            I’ve also written code that was merged into <a href="https://github.com/apache/cassandra/commit/b26e33d50698f080f801983e34c883a82082b26d" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-ink/30 decoration-1 underline-offset-4">Apache Cassandra</a>, and built <a href="https://www.youtube.com/playlist?list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-ink/30 decoration-1 underline-offset-4">software still in use at Gettysburg College</a>, from how professors run exams to how students plan their courses.
           </p>
         </section>
         <section
           id="projects"
-          className="mb-16 scroll-mt-16 md:mb-20 lg:mb-24 lg:scroll-mt-24"
+          className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
         >
           <MobileSectionHeading label="Selected Work" />
           <div className="mt-4 project-list">
-            <div className="project-card mb-12 group relative block pb-1 transition-all">
+            <div data-reveal className="project-card mb-12 group relative block pb-1 transition-all">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
-                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center">
+                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-end">
                   <img
                     alt="wikiracing.org homepage with the daily leaderboard, friends, and recent races"
                     width="1280"
@@ -475,7 +477,7 @@ function App() {
                   />
                 </div>
                 <div className="sm:col-span-5">
-                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
+                  <h3 className="text-xl leading-snug text-ink">
                     <a
                       href="https://wikiracing.org"
                       target="_blank"
@@ -499,13 +501,13 @@ function App() {
                       </svg>
                     </a>
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
+                  <p className="mt-2 text-pretty text-sm leading-normal text-ink-soft select-none">
                     Multiplayer platform for racing across Wikipedia using only
                     article links, with matchmaking, ghost replays, and global
                     leaderboards.
                   </p>
                   <div className="flex items-center">
-                    <div className="mt-2 flex items-center text-sm font-medium text-gray-600">
+                    <div className="mt-2 flex items-center text-sm text-ink">
                       <span className="select-none">
                         {formattedWikiRacingGames}{" "}
                         Races Played
@@ -520,49 +522,49 @@ function App() {
                 aria-label="Technologies used"
               >
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     React
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     TypeScript
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Go
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     WebSockets
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     PostgreSQL
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     PWA
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Matchmaking
                   </div>
                 </li>
               </ul>
             </div>
-            <div className="-mt-6 mb-12">
+            <div data-reveal className="-mt-6 mb-12">
               <a
                 href="https://www.youtube.com/watch?v=OoThXai9ujM"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Watch the wikiracing.org demo (opens in new tab)"
-                className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
+                className="link-highlight inline-flex items-center text-sm leading-tight text-ink group"
               >
                 Demo
                 <svg
@@ -580,15 +582,15 @@ function App() {
                 </svg>
               </a>
             </div>
-            <div className="project-card mb-12 group relative block pb-1 transition-all">
+            <div data-reveal className="project-card mb-12 group relative block pb-1 transition-all">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
-                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center">
+                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-end">
                   <PaintaroundPreview />
                 </div>
                 <div className="sm:col-span-5">
-                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
+                  <h3 className="text-xl leading-snug text-ink">
                     <a
                       href="https://paintaround.com"
                       target="_blank"
@@ -612,7 +614,7 @@ function App() {
                       </svg>
                     </a>
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
+                  <p className="mt-2 text-pretty text-sm leading-normal text-ink-soft select-none">
                     Draw on 360° photos of real places around the world and
                     discover what others left behind. Strokes follow the
                     surfaces and lighting in each photo, using per-place depth
@@ -626,43 +628,43 @@ function App() {
                 aria-label="Technologies used"
               >
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     React
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     TypeScript
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     WebGL
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     WebSockets
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Node.js
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Depth Maps
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     PWA
                   </div>
                 </li>
               </ul>
             </div>
-            <div className="-mt-6 mb-12 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div data-reveal className="-mt-6 mb-12 flex flex-wrap items-center gap-x-6 gap-y-3">
               {[
                 { label: "Demo", href: "https://youtu.be/LpU-LNkLy68" },
                 { label: "GitHub", href: "https://github.com/mrktsm/paintaround.com" },
@@ -673,7 +675,7 @@ function App() {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={`paintaround.com: ${label} (opens in new tab)`}
-                  className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
+                  className="link-highlight inline-flex items-center text-sm leading-tight text-ink group"
                 >
                   {label}
                   <svg
@@ -692,11 +694,11 @@ function App() {
                 </a>
               ))}
             </div>
-            <div className="project-card mb-12 group relative block pb-1 transition-all">
+            <div data-reveal className="project-card mb-12 group relative block pb-1 transition-all">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
-                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center">
+                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-end">
                   <img
                     alt="CodeCafé editor open in two windows, with two people working in the same file next to a live preview of playing cards"
                     width="1280"
@@ -707,7 +709,7 @@ function App() {
                   />
                 </div>
                 <div className="sm:col-span-5">
-                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
+                  <h3 className="text-xl leading-snug text-ink">
                     <a
                       href="https://github.com/mrktsm/codecafe"
                       target="_blank"
@@ -731,13 +733,13 @@ function App() {
                       </svg>
                     </a>
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
+                  <p className="mt-2 text-pretty text-sm leading-normal text-ink-soft select-none">
                     Collaborative cloud IDE powered by a custom Operational
                     Transformation engine I built from scratch for Google
                     Docs-style simultaneous code editing.
                   </p>
                   <div className="flex items-center">
-                    <div className="mt-2 flex items-center text-sm font-medium text-gray-600">
+                    <div className="mt-2 flex items-center text-sm text-ink">
                       <FaStar className="mr-1 h-4 w-4" aria-hidden="true" />
                       <span className="select-none">
                         {codeCafeStars}{" "}
@@ -753,48 +755,48 @@ function App() {
                 aria-label="Technologies used"
               >
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     React
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     TypeScript
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Java
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Spring Boot
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     WebSockets
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Redis
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     AWS
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     OT
                   </div>
                 </li>
               </ul>
             </div>
-            <div className="-mt-6 mb-12 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div data-reveal className="-mt-6 mb-12 flex flex-wrap items-center gap-x-6 gap-y-3">
               {[
                 { label: "Watch my walkthrough", href: "https://youtu.be/NRYpmEbF7lk" },
                 { label: "Live site", href: "https://codecafe.app/" },
@@ -806,7 +808,7 @@ function App() {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={`CodeCafé: ${label} (opens in new tab)`}
-                  className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
+                  className="link-highlight inline-flex items-center text-sm leading-tight text-ink group"
                 >
                   {label}
                   <svg
@@ -825,12 +827,12 @@ function App() {
                 </a>
               ))}
             </div>
-            <div className="project-card mb-12 group relative block pb-1 transition-all">
+            <div data-reveal className="project-card mb-12 group relative block pb-1 transition-all">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate">
                 <div>
-                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
+                  <h3 className="text-xl leading-snug text-ink">
                     <a
                       href="https://github.com/mrktsm/redis-in-go"
                       target="_blank"
@@ -854,7 +856,7 @@ function App() {
                       </svg>
                     </a>
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
+                  <p className="mt-2 text-pretty text-sm leading-normal text-ink-soft select-none">
                     Redis-compatible database built from scratch in Go, with
                     pipelined commands, append-only persistence, and
                     primary-replica replication.
@@ -867,41 +869,41 @@ function App() {
                 aria-label="Technologies used"
               >
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Go
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     TCP Sockets
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Concurrency
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Skip Lists
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Replication
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Persistence
                   </div>
                 </li>
               </ul>
             </div>
           </div>
-          <div className="mt-12">
+          <div data-reveal className="mt-12">
             <a
-              className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
+              className="link-highlight inline-flex items-center text-lg leading-tight text-ink group"
               href="https://github.com/mrktsm"
               target="_blank"
               rel="noreferrer noopener"
@@ -926,16 +928,16 @@ function App() {
         </section>
         <section
           id="opensource"
-          className="mb-16 scroll-mt-16 md:mb-20 lg:mb-24 lg:scroll-mt-24"
+          className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
         >
           <MobileSectionHeading label="Open Source" />
           <div className="mt-4 group/list">
-            <div className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+            <div data-reveal className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate">
                 <div>
-                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
+                  <h3 className="text-xl leading-snug text-ink">
                     <a
                       href="https://github.com/apache/cassandra/commit/b26e33d50698f080f801983e34c883a82082b26d"
                       target="_blank"
@@ -959,11 +961,11 @@ function App() {
                       </svg>
                     </a>
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-gray-600">
+                  <p className="mt-1 text-sm text-ink">
                     Open Source Contributor · Aug 2025 - Sep 2025
                   </p>
 
-                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
+                  <p className="mt-2 text-pretty text-sm leading-normal text-ink-soft select-none">
                     Made complex settings in Cassandra’s settings table readable
                     as JSON, so outside tools can parse them. Shipped in
                     Cassandra 5.0.6 and the 6.0 alpha after review by two Apache
@@ -977,22 +979,22 @@ function App() {
                 aria-label="Technologies used"
               >
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Java
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Apache Cassandra
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Database Systems
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Open Source
                   </div>
                 </li>
@@ -1006,11 +1008,11 @@ function App() {
         >
           <MobileSectionHeading label="Experience" />
           <div className="mt-4 group/list">
-            <div className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+            <div data-reveal className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
-                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-center lg:group-hover/list:opacity-100">
+                <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-end lg:group-hover/list:opacity-100">
                   <div
                     className="w-48 max-w-full rounded-[4px]"
                     style={{ aspectRatio: "960/600" }}
@@ -1026,7 +1028,7 @@ function App() {
                   </div>
                 </div>
                 <div className="sm:col-span-5">
-                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
+                  <h3 className="text-xl leading-snug text-ink">
                     <a
                       href="https://www.youtube.com/watch?v=4__qZpW5DL4&list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
                       target="_blank"
@@ -1050,11 +1052,11 @@ function App() {
                       </svg>
                     </a>
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-gray-600">
+                  <p className="mt-1 text-sm text-ink">
                     Internship & Senior Capstone · 2025 - 2026
                   </p>
 
-                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
+                  <p className="mt-2 text-pretty text-sm leading-normal text-ink-soft select-none">
                     Built a coding tutor inside the editor used in intro CS, a
                     platform professors use to run coding exams, and, for our
                     senior capstone, an advisor that helps students plan their
@@ -1068,44 +1070,44 @@ function App() {
                 aria-label="Technologies used"
               >
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     React
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     TypeScript
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Java
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Python
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     FastAPI
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Model Context Protocol
                   </div>
                 </li>
               </ul>
             </div>
-            <div className="-mt-6 mb-12">
+            <div data-reveal className="-mt-6 mb-12">
               <a
                 href="https://www.youtube.com/playlist?list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Watch my Gettysburg College project walkthroughs (opens in new tab)"
-                className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
+                className="link-highlight inline-flex items-center text-sm leading-tight text-ink group"
               >
                 Watch my walkthroughs
                 <svg
@@ -1123,12 +1125,12 @@ function App() {
                 </svg>
               </a>
             </div>
-            <div className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+            <div data-reveal className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate">
                 <div>
-                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
+                  <h3 className="text-xl leading-snug text-ink">
                     <a
                       href="https://www.youtube.com/watch?v=K9llFoodPjI"
                       target="_blank"
@@ -1136,27 +1138,30 @@ function App() {
                       aria-label="Poozle design walkthrough (opens in new tab)"
                       className="static before:absolute before:inset-0"
                     >
-                      Software Engineering Intern
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        className="inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none ml-1"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
-                          clipRule="evenodd"
-                        ></path>
-                      </svg>
+                      Software Engineering{" "}
+                      <span className="whitespace-nowrap">
+                        Intern
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                          className="inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none ml-1"
+                          aria-hidden="true"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
+                            clipRule="evenodd"
+                          ></path>
+                        </svg>
+                      </span>
                     </a>
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-gray-600">
+                  <p className="mt-1 text-sm text-ink">
                     Poozle · Remote · Oct 2025 - Mar 2026
                   </p>
 
-                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
+                  <p className="mt-2 text-pretty text-sm leading-normal text-ink-soft select-none">
                     Built a Rocchio-based filter that learns from the jobs a user
                     rejects and hides similar listings. Also shipped streaks
                     across React Native and Node.js.
@@ -1169,38 +1174,38 @@ function App() {
                 aria-label="Technologies used"
               >
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     React Native
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Node.js
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Vector Databases
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Recommendations
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Embeddings
                   </div>
                 </li>
               </ul>
             </div>
-            <div className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+            <div data-reveal className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate">
                 <div>
-                  <h3 className="text-lg font-medium text-gray-800 group-hover:text-slate-950">
+                  <h3 className="text-xl leading-snug text-ink">
                     <a
                       href="https://www.gettysburg.edu"
                       target="_blank"
@@ -1208,27 +1213,30 @@ function App() {
                       aria-label="Computer Science Teaching Assistant (opens in new tab)"
                       className="static before:absolute before:inset-0"
                     >
-                      Computer Science Teaching Assistant
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        className="inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none ml-1"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
-                          clipRule="evenodd"
-                        ></path>
-                      </svg>
+                      Computer Science Teaching{" "}
+                      <span className="whitespace-nowrap">
+                        Assistant
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                          className="inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none ml-1"
+                          aria-hidden="true"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
+                            clipRule="evenodd"
+                          ></path>
+                        </svg>
+                      </span>
                     </a>
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-gray-600">
+                  <p className="mt-1 text-sm text-ink">
                     Gettysburg College · Fall 2023 - Spring 2024
                   </p>
 
-                  <p className="mt-2 text-sm font-medium text-gray-800 select-none">
+                  <p className="mt-2 text-pretty text-sm leading-normal text-ink-soft select-none">
                     Coached 60+ intro-CS students through Python labs and office
                     hours.
                   </p>
@@ -1240,31 +1248,31 @@ function App() {
                 aria-label="Technologies used"
               >
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Python
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Teaching
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     OOP
                   </div>
                 </li>
                 <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-slate-700/10 px-3 py-1 text-xs font-medium leading-5 text-slate-700 select-none">
+                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
                     Mentoring
                   </div>
                 </li>
               </ul>
             </div>
           </div>
-          <div className="mt-8">
+          <div data-reveal className="mt-8">
             <a
-              className="link-highlight inline-flex items-center font-medium leading-tight text-gray-800 group"
+              className="link-highlight inline-flex items-center text-lg leading-tight text-ink group"
               href="/Marko_Tsymbaliuk_Resume.pdf"
               target="_blank"
               rel="noreferrer noopener"

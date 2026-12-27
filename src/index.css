@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* Text colors: deep indigos from the same family as the shader. Both stay
+   above 4.5:1 contrast on its darkest blue, so don't go lighter on the soft one. */
+@theme {
+  --color-ink: #15173f;
+  --color-ink-soft: #2f3560;
+  --font-sans:
+    Arial, "Helvetica Neue", Helvetica, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
 :root {
   --safe-area-color: #f3f4fb;
 }
@@ -101,9 +111,9 @@ body {
 
 .link-highlight:hover,
 .link-highlight:focus-visible {
-  color: #0f172a;
-  background-color: rgb(51 65 85 / 0.1);
-  box-shadow: 0 0 0 0.2rem rgb(51 65 85 / 0.1);
+  color: var(--color-ink);
+  background-color: rgb(47 53 96 / 0.1);
+  box-shadow: 0 0 0 0.2rem rgb(47 53 96 / 0.1);
 }
 
 @media (min-width: 64rem) {
@@ -113,5 +123,37 @@ body {
 
   .project-list:has(.project-card:hover) .project-card:hover {
     opacity: 1;
+  }
+}
+
+/* Entrances: a small rise out of a slight blur. Paused on the first frame until
+   App marks the element as shown. A paused animation is used instead of plain
+   opacity because the cards' own transitions would override it. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    animation: reveal 450ms cubic-bezier(0.25, 0.1, 0.25, 1)
+      calc(var(--reveal-index, 0) * 50ms) backwards paused;
+  }
+
+  [data-reveal][data-shown] {
+    animation-play-state: running;
+  }
+
+  .shader-background canvas {
+    animation: fade-in 900ms ease-out backwards;
   }
 }
