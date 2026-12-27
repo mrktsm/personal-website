@@ -287,7 +287,7 @@ function App() {
           <h2 data-reveal className="mt-3 text-xl text-ink">
             Software Engineer
           </h2>
-          <p data-reveal className="mt-4 max-w-xs text-balance text-base sm:max-w-none leading-relaxed text-ink-soft">
+          <p data-reveal className="mt-4 max-w-xs text-balance text-base leading-relaxed text-ink-soft">
             I build multiplayer software that feels good to use.
           </p>
           <nav
