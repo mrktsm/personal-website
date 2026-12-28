@@ -437,25 +437,49 @@ function App() {
       >
         <section
           id="about"
-          className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+          className="mb-16 scroll-mt-16 md:mb-20 lg:mb-24 lg:scroll-mt-24"
         >
           <MobileSectionHeading label="About" />
           <p data-reveal className="text-pretty text-base leading-relaxed text-ink-soft">
-            I’m best known for <a href="https://wikiracing.org" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">wikiracing.org</a>, the multiplayer Wikipedia racing game where players compete to get from one article to another using only the links on each page. It’s passed one million races and 12,000 registered accounts. I build on feedback from our <a href="https://discord.gg/R4t6Et6H9M" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">Discord</a> community, where players shave tenths of a second off their routes and have written their own <a href="https://wikiracing.org/updates/pebbles-wikiracing-guide" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">strategy guide</a>.
+            I’m best known for <a href="https://wikiracing.org" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">wikiracing.org</a>, a multiplayer game where you race from one Wikipedia article to another using only the links on each page. I built it on my own, and it’s passed one million races and 12,000 accounts. Players shave tenths of a second off their routes and even wrote a 3,000-word <a href="https://wikiracing.org/updates/pebbles-wikiracing-guide" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">strategy guide</a>.
           </p>
           <p data-reveal className="mt-4 text-pretty text-base leading-relaxed text-ink-soft">
             Right now I’m building <a href="https://paintaround.com" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">paintaround.com</a>, where anyone can paint on real places around the world and find what others left behind. The hardest part was making the paint look like it’s really there: it wraps around the actual walls and objects, and the photo’s light and shadows fall across it.
           </p>
           <p data-reveal className="mt-4 text-pretty text-base leading-relaxed text-ink-soft">
-            Before that, I built <a href="https://github.com/mrktsm/codecafe" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">CodeCafé</a>, an open-source code editor with a custom <a href="https://youtu.be/NRYpmEbF7lk" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">Operational Transformation</a> engine that lets people edit the same file at once. It reached the front page of <a href="https://news.ycombinator.com/item?id=43892856" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">Hacker News</a> and has {codeCafeStars} GitHub stars.
+            Before that, I built <a href="https://github.com/mrktsm/codecafe" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">CodeCafé</a>, an open-source code editor with a custom <a href="https://youtu.be/NRYpmEbF7lk" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">Operational Transformation</a> engine that lets people edit the same file at once. It reached the front page of <a href="https://news.ycombinator.com/item?id=43892856" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">Hacker News</a>.
           </p>
           <p data-reveal className="mt-4 text-pretty text-base leading-relaxed text-ink-soft">
-            I’ve also written code that was merged into <a href="https://github.com/apache/cassandra/commit/b26e33d50698f080f801983e34c883a82082b26d" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">Apache Cassandra</a>. I graduated from Gettysburg College in December 2026 with a degree in Computer Science, and <a href="https://www.youtube.com/playlist?list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">software I built there</a> is still in use, from how professors run exams to how students plan their courses.
+            I’ve also had code merged into <a href="https://github.com/apache/cassandra/commit/b26e33d50698f080f801983e34c883a82082b26d" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">Apache Cassandra</a>. I graduated from Gettysburg College with a Computer Science degree in December 2026, and <a href="https://www.youtube.com/playlist?list=PLs8Bzf5mYLHX8fncmAPdhv0spaHDgvnGW" target="_blank" rel="noreferrer noopener" className="link-highlight text-ink underline decoration-dotted decoration-2 decoration-ink/45 underline-offset-[5px]">software I built there</a> is still in use. I’m looking for a full-time software engineering role.
           </p>
+          <div data-reveal className="mt-6">
+            <a
+              className="link-highlight inline-flex items-center text-base leading-tight text-ink group"
+              href="/Marko_Tsymbaliuk_Resume.pdf"
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="View Resume (opens in new tab)"
+            >
+              <span>View My Resume</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                className="ml-1 inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
+                aria-hidden="true"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
+                  clipRule="evenodd"
+                ></path>
+              </svg>
+            </a>
+          </div>
         </section>
         <section
           id="projects"
-          className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+          className="mb-16 scroll-mt-16 md:mb-20 lg:mb-24 lg:scroll-mt-24"
         >
           <MobileSectionHeading label="Selected Work" />
           <div className="mt-4 project-list">
@@ -925,7 +949,7 @@ function App() {
         </section>
         <section
           id="opensource"
-          className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+          className="mb-16 scroll-mt-16 md:mb-20 lg:mb-24 lg:scroll-mt-24"
         >
           <MobileSectionHeading label="Open Source" />
           <div className="mt-4 group/list">
@@ -1001,7 +1025,7 @@ function App() {
         </section>
         <section
           id="experience"
-          className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+          className="mb-16 scroll-mt-16 md:mb-20 lg:mb-24 lg:scroll-mt-24"
         >
           <MobileSectionHeading label="Experience" />
           <div className="mt-4 group/list">
@@ -1197,99 +1221,6 @@ function App() {
                 </li>
               </ul>
             </div>
-            <div data-reveal className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-white lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
-
-              <div className="isolate">
-                <div>
-                  <h3 className="text-xl leading-snug text-ink">
-                    <a
-                      href="https://www.gettysburg.edu"
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      aria-label="Computer Science Teaching Assistant (opens in new tab)"
-                      className="static before:absolute before:inset-0"
-                    >
-                      Computer Science Teaching{" "}
-                      <span className="whitespace-nowrap">
-                        Assistant
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                          className="inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none ml-1"
-                          aria-hidden="true"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
-                            clipRule="evenodd"
-                          ></path>
-                        </svg>
-                      </span>
-                    </a>
-                  </h3>
-                  <p className="mt-1 text-sm text-ink">
-                    Gettysburg College · Fall 2023 - Spring 2024
-                  </p>
-
-                  <p className="mt-2 text-pretty text-sm leading-normal text-ink-soft select-none">
-                    Coached 60+ intro-CS students through Python labs and office
-                    hours.
-                  </p>
-                </div>
-              </div>
-
-              <ul
-                className="pointer-events-none relative mt-4 flex flex-wrap"
-                aria-label="Technologies used"
-              >
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
-                    Python
-                  </div>
-                </li>
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
-                    Teaching
-                  </div>
-                </li>
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
-                    OOP
-                  </div>
-                </li>
-                <li className="mr-1 mt-2">
-                  <div className="flex items-center rounded-full bg-ink-soft/10 px-3 py-1 text-xs leading-5 text-ink-soft select-none">
-                    Mentoring
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div data-reveal className="mt-8">
-            <a
-              className="link-highlight inline-flex items-center text-lg leading-tight text-ink group"
-              href="/Marko_Tsymbaliuk_Resume.pdf"
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="View Resume (opens in new tab)"
-            >
-              <span>View My Resume</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="ml-1 inline-block h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
-                aria-hidden="true"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
-                  clipRule="evenodd"
-                ></path>
-              </svg>
-            </a>
           </div>
         </section>
       </main>
