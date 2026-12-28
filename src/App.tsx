@@ -43,7 +43,7 @@ function MobileSectionHeading({ label }: { label: string }) {
       ref={headingRef}
       className={`sticky top-0 z-20 mb-4 py-4 transition-[backdrop-filter] duration-200 motion-reduce:transition-none lg:sr-only ${
         isStuck
-          ? "-mx-6 w-[calc(100%+3rem)] bg-transparent px-6 backdrop-blur-xl md:-mx-12 md:w-[calc(100%+6rem)] md:px-12"
+          ? "-mx-6 w-[calc(100%+3rem)] bg-white/90 px-6 backdrop-blur-xl md:-mx-12 md:w-[calc(100%+6rem)] md:px-12"
           : "w-full bg-transparent px-0"
       }`}
     >
@@ -281,7 +281,7 @@ function App() {
     <div className="relative z-10 mx-auto min-h-screen max-w-screen-xl px-6 font-sans text-ink selection:bg-ink-soft/20 selection:text-ink md:px-12 lg:flex lg:justify-between lg:gap-4">
       <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between py-12 lg:py-24 z-30">
         <div>
-          <h1 data-reveal className="text-4xl tracking-tight text-ink whitespace-nowrap max-[22.5rem]:text-3xl sm:text-5xl">
+          <h1 data-reveal className="text-4xl tracking-tight text-ink whitespace-nowrap max-[22.5rem]:text-3xl sm:text-[2.5rem]">
             Marko Tsymbaliuk
           </h1>
           <h2 data-reveal className="mt-3 text-xl text-ink">
@@ -460,7 +460,7 @@ function App() {
           <MobileSectionHeading label="Selected Work" />
           <div className="mt-4 project-list">
             <div data-reveal className="project-card mb-12 group relative block pb-1 transition-all">
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-white lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-end">
@@ -580,7 +580,7 @@ function App() {
               </a>
             </div>
             <div data-reveal className="project-card mb-12 group relative block pb-1 transition-all">
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-white lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-end">
@@ -692,7 +692,7 @@ function App() {
               ))}
             </div>
             <div data-reveal className="project-card mb-12 group relative block pb-1 transition-all">
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-white lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-end">
@@ -825,7 +825,7 @@ function App() {
               ))}
             </div>
             <div data-reveal className="project-card mb-12 group relative block pb-1 transition-all">
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-white lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate">
                 <div>
@@ -930,7 +930,7 @@ function App() {
           <MobileSectionHeading label="Open Source" />
           <div className="mt-4 group/list">
             <div data-reveal className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-white lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate">
                 <div>
@@ -1006,7 +1006,7 @@ function App() {
           <MobileSectionHeading label="Experience" />
           <div className="mt-4 group/list">
             <div data-reveal className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-white lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate sm:grid sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div className="mb-4 flex min-h-[7.5rem] items-center justify-start sm:mb-0 sm:order-2 sm:col-span-3 sm:justify-end lg:group-hover/list:opacity-100">
@@ -1123,7 +1123,7 @@ function App() {
               </a>
             </div>
             <div data-reveal className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-white lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate">
                 <div>
@@ -1198,7 +1198,7 @@ function App() {
               </ul>
             </div>
             <div data-reveal className="mb-12 group relative block pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-orange-50/30 lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-white lg:group-hover:shadow-[0_16px_44px_rgba(46,42,84,0.12)]"></div>
 
               <div className="isolate">
                 <div>
